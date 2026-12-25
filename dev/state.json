@@ -1,0 +1,42 @@
+{
+  "show": "board",
+
+  "screen": { "mode": "shared", "you": 0, "away": [], "offers": [], "fine": null },
+
+  "game": {
+    "goal": 250000,
+    "current": 0,
+    "phase": "roll",
+    "die": 4,
+    "ridges": { "juniper": 1, "coyote": null, "highmeadow": 2, "longbutte": null },
+    "players": [
+      { "name": "Dana", "cash": 12500, "debt": 20000, "pos": "mar2", "year": 3, "hay": 30, "grain": 20, "fruit": 5, "cows": 10, "tractor": 1, "harvester": 0, "options": ["fruit", "coyote", "harvester"] },
+      { "name": "Lee", "cash": 6200, "debt": 35000, "pos": "jul1", "year": 3, "hay": 20, "grain": 40, "fruit": 0, "cows": 20, "tractor": 1, "harvester": 1, "options": ["cows"] },
+      { "name": "Sam", "cash": 41000, "debt": 0, "pos": "oct3", "year": 2, "hay": 10, "grain": 10, "fruit": 15, "cows": 0, "tractor": 0, "harvester": 0, "options": [] }
+    ],
+    "log": [
+      { "player": 0, "text": "paid $500 for fence repairs" },
+      { "player": 2, "text": "drew an option" }
+    ]
+  },
+
+  "scenes": {
+    "board": {},
+    "waiting": { "screen": { "mode": "online", "you": 1 } },
+    "endTurn": { "game": { "phase": "end" } },
+    "luck": { "game": { "phase": "resolve", "card": { "kind": "info", "eyebrow": "Luck", "title": "A test card", "text": "Any wording you like, to see how it fits.", "amount": -2500, "tone": "bad" } } },
+    "option": { "game": { "phase": "resolve", "card": { "kind": "info", "eyebrow": "February, week 4", "title": "Purchase option", "text": "Good until you use it.", "tone": "good", "option": "longbutte" } } },
+    "harvest": { "game": { "phase": "resolve", "players": { "0": { "pos": "jul1", "times": { "hay": 2 } } }, "card": { "kind": "harvest", "zoneId": "hay2" } } },
+    "harvested": { "game": { "phase": "resolve", "card": { "kind": "harvested", "result": { "zone": "2nd hay cutting", "crop": "hay", "roll": 5, "qty": 30, "chart": 5400, "check": 10800, "notes": ["Hay x2 this year"], "expense": { "title": "Baler repairs", "text": "Pay $700.", "amount": 700 } } } } },
+    "estate": { "game": { "phase": "resolve", "card": { "kind": "estate" } } },
+    "debt": { "game": { "phase": "resolve", "players": { "0": { "cash": -4200 } } } },
+    "broke": { "game": { "phase": "resolve", "players": { "0": { "cash": -4200, "debt": 50000 } } } },
+    "auctionPick": { "game": { "phase": "resolve", "players": { "0": { "cash": -4200, "debt": 50000 } }, "auction": { "debtor": 0, "auctioneer": 1, "lot": null, "bid": 0, "bidder": null } } },
+    "auctionBid": { "game": { "phase": "resolve", "players": { "0": { "cash": -4200, "debt": 50000 } }, "auction": { "debtor": 0, "auctioneer": 1, "lot": "fruit", "bid": 14000, "bidder": 2 } } },
+    "fine": { "game": { "phase": "resolve", "card": { "kind": "penalty", "netAssets": 118000, "max": 20000 } } },
+    "fineOnline": { "screen": { "mode": "online", "you": 1, "fine": { "amount": 8000, "agreed": [2] } }, "game": { "phase": "resolve", "card": { "kind": "penalty", "netAssets": 118000, "max": 20000 } } },
+    "offer": { "screen": { "mode": "online", "you": 0, "offers": [{ "id": 1, "from": 1, "to": 0, "give": { "cash": 3000, "options": ["cows"], "lots": [] }, "get": { "cash": 0, "options": [], "lots": ["hay"] } }] } },
+    "away": { "screen": { "mode": "online", "you": 1, "away": [0] } },
+    "winner": { "game": { "phase": "over", "winner": 2, "ending": "Sam called the audit and passed.", "players": { "2": { "cash": 210000 } } } }
+  }
+}
