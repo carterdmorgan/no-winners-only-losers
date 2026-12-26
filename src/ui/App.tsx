@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useReducer, useState } from 'react'
+import boardPicture from '../assets/board.webp'
 import { HouseRules, HouseRulesDialog } from './HouseRules'
 import { roomId } from '../online/room'
 import { hasSeat, type Session } from '../online/useRoom'
@@ -62,7 +63,8 @@ function Setup({ saved, start, error, enter }: { saved: State | null; start: (s:
   const [shared, setShared] = useState(false)
   const [guide, setGuide] = useState(false)
   return (
-    <main className="setup">
+    <main className="setup start">
+      <div>
       <h1>{TITLE}</h1>
       <p className="lede">{TAGLINE}</p>
       <div className="modes" role="group" aria-label="How to play together">
@@ -71,6 +73,9 @@ function Setup({ saved, start, error, enter }: { saved: State | null; start: (s:
       </div>
       {shared ? <SharedForm saved={saved} start={start} /> : <OnlineForm error={error} enter={enter} />}
       <button className="quiet help" onClick={() => setGuide(true)}>How to play</button>
+      </div>
+      {/* A picture of the real board. Retake it when the board's look changes. */}
+      <img src={boardPicture} width={1700} height={1331} alt="The board partway through a four-player game: a road of weeks around the edge, with hills and each player’s farm in the middle." />
       {guide && <Guide goal={250_000} onClose={() => setGuide(false)} />}
     </main>
   )

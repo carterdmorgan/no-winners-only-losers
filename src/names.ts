@@ -6,6 +6,8 @@
 
 export const TITLE = 'No Winners, Only Losers'
 export const TAGLINE = 'Finally, a digital version of a game that desperately tries to convince you not to become a farmer.'
+/** Where the game is hosted. Link previews need the full address of their picture, public/share.jpg. */
+export const ADDRESS = 'https://nowinnersonlylosers.com'
 
 // The four landmark spaces. Changing one here updates it everywhere.
 export const YEARS_END = 'Year’s End'
