@@ -6,7 +6,8 @@ export default defineConfig({
     name: 'no-winners-only-losers',
     compatibilityDate: '2026-12-01',
     entrypoint,
-    domains: ['nowinnersonlylosers.com'],
+    // src/main.tsx sends visitors without the www. on to the first address.
+    domains: ['www.nowinnersonlylosers.com', 'nowinnersonlylosers.com'],
     // Keep the original address working too.
     workersDev: true,
     assets: { notFoundHandling: 'single-page-application', runWorkerFirst: ['/api/*'] },
